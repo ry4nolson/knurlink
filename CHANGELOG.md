@@ -8,6 +8,7 @@ and this project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Linear as a destination. linear.app links open straight in the Linear desktop app instead of a browser tab. It shows up in the picker for Linear links and can be picked in rules
 - Hold Option while you click a link to skip your rules and pick a browser from the bubbles
 
 ## [1.1.1] - 2026-11-18

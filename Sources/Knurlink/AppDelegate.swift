@@ -134,7 +134,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             return
         }
 
-        let options = model.visibleOptions
+        let options = model.visibleOptions(for: url)
         guard !options.isEmpty else {
             pendingLinks.removeAll()
             showSettings()

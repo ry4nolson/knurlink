@@ -42,6 +42,9 @@ struct RuleTesterView: View {
         case let .missingTarget(winner):
             status("Its browser is missing. The picker opens.", symbol: "exclamationmark.triangle.fill", tint: .orange)
             LabeledContent("Matched rule", value: model.describe(winner))
+        case let .unsupportedLink(option, winner):
+            status("\(option.app.name) can't open this link. The picker opens.", symbol: "exclamationmark.triangle.fill", tint: .orange)
+            LabeledContent("Matched rule", value: model.describe(winner))
         case let .routed(option, winner, others):
             LabeledContent("Opens in") {
                 HStack(spacing: 6) {

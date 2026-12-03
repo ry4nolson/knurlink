@@ -24,7 +24,8 @@ ordered by what would annoy first if it's missing, not by how fun it is to build
 
 ## 4. more destinations
 
-- [ ] open in the desktop app and skip the browser (zoom, figma, linear, spotify).
+- [x] open in the desktop app and skip the browser: linear.
+- [ ] more desktop apps (zoom, figma, spotify).
 - [x] private window on shift, and per rule.
 - [ ] Firefox profiles.
 - [x] Safari profiles, through the Accessibility API.
