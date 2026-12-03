@@ -7,6 +7,7 @@ enum RuleTestOutcome {
     case invalid
     case noMatch
     case missingTarget(winner: Rule)
+    case unsupportedLink(option: BrowserOption, winner: Rule)
     case routed(option: BrowserOption, winner: Rule, others: [Rule])
 }
 
@@ -59,6 +60,10 @@ final class AppModel: ObservableObject {
         BrowserCatalog.options(for: apps.filter(isVisible)).filter { option in
             option.profile.map { config.isProfileVisible($0.directory, in: option.app.bundleID) } ?? true
         }
+    }
+
+    func visibleOptions(for url: URL) -> [BrowserOption] {
+        visibleOptions.filter { $0.canOpen(url) }
     }
 
     func refresh() {
@@ -149,7 +154,8 @@ final class AppModel: ObservableObject {
 
     func route(for url: URL, source: String?) -> (option: BrowserOption, privately: Bool)? {
         guard let rule = DomainMatcher.rule(for: url, source: source, in: config.rules),
-              let option = resolve(rule.target)
+              let option = resolve(rule.target),
+              option.canOpen(url)
         else { return nil }
         return (option, rule.opensPrivately)
     }
@@ -160,6 +166,7 @@ final class AppModel: ObservableObject {
         let ranked = DomainMatcher.rankedRules(for: url, source: source, in: config.rules)
         guard let winner = ranked.first else { return .noMatch }
         guard let option = resolve(winner.target) else { return .missingTarget(winner: winner) }
+        guard option.canOpen(url) else { return .unsupportedLink(option: option, winner: winner) }
         return .routed(option: option, winner: winner, others: Array(ranked.dropFirst()))
     }
 
@@ -186,7 +193,7 @@ final class AppModel: ObservableObject {
     }
 
     func addBlankRule() {
-        guard let target = (visibleOptions.first ?? allOptions.first)?.target else { return }
+        guard let target = (visibleOptions + allOptions).first(where: { $0.app.handoff == nil })?.target else { return }
         config.rules.append(Rule(target: target))
     }
 

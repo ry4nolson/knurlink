@@ -12,6 +12,10 @@ enum Launcher {
             logger.error("Could not open \(option.title, privacy: .public): \(error.localizedDescription, privacy: .public)")
             DispatchQueue.main.async { presentFailure(error, option: option) }
         }
+        if let appURL = option.app.handoff?.appURL(for: url) {
+            NSWorkspace.shared.open([appURL], withApplicationAt: option.app.url, configuration: configuration, completionHandler: completion)
+            return
+        }
         let isSafari = SafariProfileMenu.supportsProfiles(bundleID: option.app.bundleID)
         if privately, isSafari {
             openPrivatelyInSafari(url, option: option)

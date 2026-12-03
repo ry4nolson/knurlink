@@ -450,7 +450,7 @@ struct BrowsersSettingsView: View {
             } header: {
                 Text("Show in Picker")
             } footer: {
-                SectionFooter("Chromium browsers and Safari get one bubble per profile. Turn off the profiles you don't use. Hiding a browser or profile only takes it out of the picker. Rules can still send links to it.")
+                SectionFooter("Chromium browsers and Safari get one bubble per profile. Turn off the profiles you don't use. Hiding a browser or profile only takes it out of the picker. Rules can still send links to it. Desktop apps like Linear only show up for their own links.")
             }
         }
     }

@@ -15,6 +15,7 @@ struct BrowserApp: Identifiable {
     let icon: NSImage
     let profiles: [BrowserProfile]
     let isKnownBrowser: Bool
+    var handoff: AppHandoff?
 
     var id: String { bundleID }
 }
@@ -36,6 +37,10 @@ struct BrowserOption: Identifiable {
 
     var supportsPrivateWindow: Bool {
         PrivateWindow.isSupported(bundleID: app.bundleID)
+    }
+
+    func canOpen(_ url: URL) -> Bool {
+        app.handoff.map { $0.appURL(for: url) != nil } ?? true
     }
 }
 
@@ -73,7 +78,7 @@ enum BrowserCatalog {
     static func installedApps() -> [BrowserApp] {
         let ownBundleID = Bundle.main.bundleIdentifier
         var seen = Set<String>()
-        return NSWorkspace.shared.urlsForApplications(toOpen: probeURL)
+        let browsers = NSWorkspace.shared.urlsForApplications(toOpen: probeURL)
             .compactMap { url -> BrowserApp? in
                 guard let bundle = Bundle(url: url),
                       let bundleID = bundle.bundleIdentifier,
@@ -91,6 +96,21 @@ enum BrowserCatalog {
                     isKnownBrowser: chromiumDataDirectories[bundleID] != nil || otherKnownBrowsers.contains(bundleID)
                 )
             }
+        let desktopApps = AppHandoff.all.compactMap { handoff -> BrowserApp? in
+            guard seen.insert(handoff.bundleID).inserted,
+                  let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: handoff.bundleID)
+            else { return nil }
+            return BrowserApp(
+                bundleID: handoff.bundleID,
+                name: displayName(for: url),
+                url: url,
+                icon: NSWorkspace.shared.icon(forFile: url.path),
+                profiles: [],
+                isKnownBrowser: true,
+                handoff: handoff
+            )
+        }
+        return (browsers + desktopApps)
             .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
     }
 
