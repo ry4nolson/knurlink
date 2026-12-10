@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>knURLink</title>
+<title>knURLink: a browser picker and link router for macOS</title>
 <meta name="description" content="A small macOS menu bar app that decides which browser a link opens in. Rules for domains, paths, and apps, or a ring of bubbles at your cursor.">
 <link rel="canonical" href="https://knurlink.ry4n.io/">
 <meta property="og:type" content="website">
@@ -26,6 +26,22 @@
     const theme = localStorage.getItem("theme");
     if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
   } catch {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "knURLink",
+  "url": "https://knurlink.ry4n.io/",
+  "description": "A small macOS menu bar app that decides which browser a link opens in. Rules for domains, paths, and apps, or a ring of bubbles at your cursor.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS 14 or later",
+  "downloadUrl": "https://github.com/ry4nolson/knurlink/releases/latest",
+  "image": "https://knurlink.ry4n.io/assets/og.png",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": { "@type": "Person", "name": "Ryan Olson" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
 </script>
 <link rel="stylesheet" href="styles.css">
 </head>
